@@ -18,7 +18,7 @@ export default function AuthShell({ title, subtitle, children, sideTitle, sidePo
           <Link to="/" className="inline-flex items-center gap-2 mb-6 cursor-pointer">
             <BrandMark size="sm" />
             <span className="font-heading text-sm font-extrabold tracking-tight text-foreground-950 whitespace-nowrap">
-              YAMATO SHOP
+              MOMO SHOP
             </span>
           </Link>
 
@@ -30,9 +30,9 @@ export default function AuthShell({ title, subtitle, children, sideTitle, sidePo
 
         <div className="order-1 lg:order-2 relative overflow-hidden rounded-lg bg-primary-950 p-6 md:p-8 min-h-[220px] lg:min-h-0">
           <img
-            src="https://readdy.ai/api/search-image?query=abstract%20deep%20navy%20blue%20vertical%20gradient%20with%20soft%20glowing%20light%20streaks%20and%20floating%20particles%2C%20premium%20minimal%20fintech%20background%2C%20elegant%20dark%20atmosphere&width=900&height=1100&seq=accmarket-auth-01&orientation=portrait"
-            alt="YAMATO SHOP - nền tảng tài khoản số"
-            title="YAMATO SHOP - Sàn tài khoản số"
+            src="https://readdy.ai/api/search-image?query=abstract%20deep%20navy%20blue%20vertical%20gradient%20with%20soft%20glowing%20light%20streaks%20and%20floating%20particles%2C%20premium%20minimal%20fintech%20background%2C%20elegant%20dark%20atmosphere&width=900&height=1100&seq=momo-auth-01&orientation=portrait"
+            alt="MOMO SHOP - nền tảng tài khoản số"
+            title="MOMO SHOP - Sàn tài khoản số"
             className="absolute inset-0 w-full h-full object-cover object-top opacity-40"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-primary-950/85 via-primary-950/75 to-primary-900/60"></div>
@@ -40,7 +40,7 @@ export default function AuthShell({ title, subtitle, children, sideTitle, sidePo
             <div>
               <span className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-background-50/10 border border-background-50/20 text-[10px] font-bold uppercase tracking-[0.14em] text-background-100">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent-500 animate-dot-pulse"></span>
-                Yamato Shop
+                Momo Shop
               </span>
               <h2 className="mt-4 font-heading text-xl md:text-2xl font-extrabold leading-snug text-background-50">
                 {sideTitle}

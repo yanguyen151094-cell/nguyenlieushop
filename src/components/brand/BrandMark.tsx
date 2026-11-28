@@ -25,7 +25,7 @@ export default function BrandMark({ size = 'md' }: Props) {
       <span className="absolute -right-3 -bottom-3 w-8 h-8 rotate-45 bg-accent-400/25" />
       <span className="absolute inset-[3px] rounded-[7px] border border-accent-300/25" />
       <span className={`relative font-heading font-extrabold leading-none text-accent-200 ${s.letter}`}>
-        Y
+        M
       </span>
     </span>
   );

@@ -57,7 +57,7 @@ export default function Header() {
             <BrandMark size="md" />
             <span className="leading-none">
               <span className="block font-heading text-[17px] font-extrabold tracking-tight text-foreground-950 whitespace-nowrap">
-                YAMATO SHOP
+                MOMO SHOP
               </span>
               <span className="block text-[10px] uppercase tracking-[0.14em] text-foreground-500 mt-1">
                 Sàn tài khoản số

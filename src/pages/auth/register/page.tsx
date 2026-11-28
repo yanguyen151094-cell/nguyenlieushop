@@ -303,7 +303,7 @@ export default function RegisterPage() {
             className="mt-0.5 w-4 h-4 rounded border-background-300 text-primary-500 accent-primary-500 cursor-pointer"
           />
           <span className="text-xs leading-relaxed text-foreground-600">
-            Tôi đồng ý với điều khoản sử dụng và chính sách bảo hành của YAMATO SHOP.
+            Tôi đồng ý với điều khoản sử dụng và chính sách bảo hành của MOMO SHOP.
           </span>
         </label>
 

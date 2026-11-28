@@ -32,11 +32,11 @@ export default function Footer() {
             <div className="flex items-center gap-2.5 mb-4">
               <BrandMark size="md" />
               <span className="font-heading text-lg font-extrabold tracking-tight text-background-50 whitespace-nowrap">
-                YAMATO SHOP
+                MOMO SHOP
               </span>
             </div>
             <p className="text-sm leading-relaxed text-background-300">
-              YAMATO SHOP là sàn giao dịch tài khoản số cho người Việt: Facebook, TikTok, Gmail, Telegram và công cụ AI.
+              MOMO SHOP là sàn giao dịch tài khoản số cho người Việt: Facebook, TikTok, Gmail, Telegram và công cụ AI.
               Giao dịch tự động, bảo hành minh bạch, đối tác được xác minh ẩn danh.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -83,7 +83,7 @@ export default function Footer() {
 
         <div className="border-t border-primary-900 mt-10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <p className="text-xs text-background-400">
-            © {new Date().getFullYear()} YAMATO SHOP. Giao dịch số minh bạch và an toàn.
+            © {new Date().getFullYear()} MOMO SHOP. Giao dịch số minh bạch và an toàn.
           </p>
           <p className="text-xs text-background-400">Bảo hành 1 đổi 1 · Thanh toán nội bộ bằng ví</p>
         </div>

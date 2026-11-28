@@ -65,7 +65,7 @@ export default function AdminBannerEditor({ onSaved }: Props) {
         highlight: 'điểm nhấn ngắn',
         desc: 'Mô tả ngắn gọn về sản phẩm hoặc chương trình muốn giới thiệu tới khách hàng.',
         image:
-          'https://readdy.ai/api/search-image?query=premium%20dark%20abstract%20commerce%20background%20with%20warm%20amber%20light%20accents%20and%20soft%20geometric%20shapes%2C%20clean%20elegant%20banner%20visual&width=1600&height=600&seq=yamato-banner-new&orientation=landscape',
+          'https://readdy.ai/api/search-image?query=premium%20dark%20abstract%20commerce%20background%20with%20warm%20amber%20light%20accents%20and%20soft%20geometric%20shapes%2C%20clean%20elegant%20banner%20visual&width=1600&height=600&seq=momo-banner-new&orientation=landscape',
         to: '/san-pham',
         cta: 'Xem ngay',
       },

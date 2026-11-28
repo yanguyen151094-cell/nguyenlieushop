@@ -29,7 +29,7 @@ const VENDOR_PRODUCTS = [
     description:
       'Via Facebook cổ 2016, đã xác minh danh tính, có 2FA.\nBàn giao đầy đủ: user | pass | 2fa | mail gốc.\nBảo hành theo shop, đổi mới nếu lỗi đăng nhập.',
     image:
-      'https://readdy.ai/api/search-image?width=800&height=600&seq=yamato-fb-01&orientation=landscape&query=clean minimalist product photo of a smartphone showing a social media profile screen, soft studio lighting, light warm gray background, premium ecommerce style',
+      'https://readdy.ai/api/search-image?query=clean%20minimalist%20product%20photo%20of%20a%20smartphone%20showing%20a%20social%20media%20profile%20screen%2C%20soft%20studio%20lighting%2C%20light%20warm%20gray%20background%2C%20premium%20ecommerce%20style&width=800&height=600&seq=momo-fb-01&orientation=landscape',
     stock: [
       'fb2016.an01|Pass@2016|JBSWY3DPEHPK3PXP|mail.an01@gmail.com',
       'fb2016.binh02|Pass@2016|KRUGKIDROVUWG2ZAM|mail.binh02@gmail.com',
@@ -43,7 +43,7 @@ const VENDOR_PRODUCTS = [
     description:
       'Tài khoản TikTok Business Center đã xác minh, không giới hạn chiến dịch.\nPhù hợp chạy quảng cáo thị trường Việt Nam.\nBảo hành theo shop.',
     image:
-      'https://readdy.ai/api/search-image?width=800&height=600&seq=yamato-tt-01&orientation=landscape&query=modern minimal flat lay of a tablet showing short video app interface, pastel neutral background, soft daylight, premium product photography',
+      'https://readdy.ai/api/search-image?query=modern%20minimal%20flat%20lay%20of%20a%20tablet%20showing%20short%20video%20app%20interface%2C%20pastel%20neutral%20background%2C%20soft%20daylight%2C%20premium%20product%20photography&width=800&height=600&seq=momo-tt-01&orientation=landscape',
     stock: [
       'tt.ads01|Tt@2026pass|ABCD1234EFGH|ads01@gmail.com',
       'tt.ads02|Tt@2026pass|IJKL5678MNOP|ads02@gmail.com',
@@ -56,7 +56,7 @@ const VENDOR_PRODUCTS = [
     description:
       'Gmail tạo 2019, đã bật xác minh 2 lớp, có số điện thoại khôi phục.\nBàn giao: user | pass | 2fa | mail khôi phục.\nSố lượng lớn, nhập kho liên tục.',
     image:
-      'https://readdy.ai/api/search-image?width=800&height=600&seq=yamato-gm-01&orientation=landscape&query=minimal clean desk with laptop showing email inbox, bright neutral background, soft shadows, editorial product photography',
+      'https://readdy.ai/api/search-image?query=minimal%20clean%20desk%20with%20laptop%20showing%20email%20inbox%2C%20bright%20neutral%20background%2C%20soft%20shadows%2C%20editorial%20product%20photography&width=800&height=600&seq=momo-gm-01&orientation=landscape',
     stock: [
       'gmail.cu01@gmail.com|Gm@2019pass|QWER1234ASDF|backup01@gmail.com',
       'gmail.cu02@gmail.com|Gm@2019pass|ZXCV5678TYUI|backup02@gmail.com',

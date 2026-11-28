@@ -50,7 +50,7 @@ Ba nhóm người dùng:
 - [x] Tối ưu Vercel: tách tải trang theo route (lazy + Suspense), cache tài nguyên tĩnh, header bảo mật/hiệu năng
 - [x] Bảng tin giao dịch live (Supabase Realtime) + dòng giao dịch tự chạy liên tục và bộ đếm giao dịch trong ngày
 - [x] Ảnh bìa thương hiệu mặc định theo từng nền tảng (TikTok, Facebook, Gmail, Telegram, AI, CapCut...), tự nhận theo tên và danh mục sản phẩm; ảnh đối tác tự tải lên luôn được ưu tiên
-- [x] Biểu trưng thương hiệu YAMATO SHOP (chữ Y trên nền xanh rêu viền vàng đồng) dùng thống nhất ở header, footer, trang đăng nhập
+- [x] Biểu trưng thương hiệu MOMO SHOP (chữ M trên nền xanh rêu viền vàng đồng) dùng thống nhất ở header, footer, trang đăng nhập
 - [x] Dải ảnh tài khoản live ngay dưới banner trang chủ, admin tải/thay ảnh, đổi tiêu đề, nhãn và liên kết (`site_settings.live_showcase`)
 - [x] Trang quản trị có nút đăng xuất riêng kèm tên quản trị viên đang đăng nhập
 - [x] Đăng ký làm đối tác: tự gửi yêu cầu mở gian hàng vào phòng chat với admin và mở khung chat ngay sau khi đăng ký

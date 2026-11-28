@@ -13,7 +13,7 @@ export default function CtaBand() {
               Bạn có tài khoản số muốn bán?
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-background-300">
-              Đăng ký làm đối tác YAMATO SHOP để mở gian hàng ẩn danh, tự đăng sản phẩm, tự nhập kho và
+              Đăng ký làm đối tác MOMO SHOP để mở gian hàng ẩn danh, tự đăng sản phẩm, tự nhập kho và
               rút doanh thu về ngân hàng.
             </p>
           </div>

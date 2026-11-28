@@ -53,7 +53,7 @@ export default function ResetPasswordPage() {
       <div className="w-full max-w-md rounded-lg border border-background-200 bg-background-50 p-6 md:p-8">
         <h1 className="font-heading text-xl font-extrabold text-foreground-950">Đặt lại mật khẩu</h1>
         <p className="mt-2 text-sm leading-relaxed text-foreground-600">
-          Tạo mật khẩu mới cho tài khoản của bạn để tiếp tục sử dụng YAMATO SHOP.
+          Tạo mật khẩu mới cho tài khoản của bạn để tiếp tục sử dụng MOMO SHOP.
         </p>
 
         {hasSession === false && (

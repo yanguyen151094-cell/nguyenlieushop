@@ -65,7 +65,7 @@ export default function PlatformBanner() {
   return (
     <section className="w-full px-4 md:px-8 pt-8 md:pt-10 pb-8 md:pb-10 bg-gradient-to-b from-background-100 via-background-100 to-background-50 border-b border-background-200/60">
       <div className="w-full mb-4 md:mb-5">
-        <h1 className="sr-only">YAMATO SHOP - Mua tài khoản số chất lượng, giao ngay trong 30 giây</h1>
+        <h1 className="sr-only">MOMO SHOP - Mua tài khoản số chất lượng, giao ngay trong 30 giây</h1>
         <div className="w-full max-w-2xl mx-auto">
           <form onSubmit={submit} className="flex flex-col sm:flex-row gap-2">
             <div className="relative flex-1 min-w-0">
@@ -112,7 +112,7 @@ export default function PlatformBanner() {
               <img
                 src={slide.image}
                 alt={slide.title}
-                title={`${slide.platform} - Yamato Shop`}
+                title={`${slide.platform} - Momo Shop`}
                 className="absolute inset-0 w-full h-full object-cover object-top"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-primary-950/95 via-primary-950/80 to-primary-950/35"></div>

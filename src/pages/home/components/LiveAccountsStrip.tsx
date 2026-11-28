@@ -49,7 +49,7 @@ export default function LiveAccountsStrip() {
             <img
               src={item.image}
               alt={item.title}
-              title={`${item.title} - Yamato Shop`}
+              title={`${item.title} - Momo Shop`}
               className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.05]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-primary-950/95 via-primary-950/35 to-transparent"></div>

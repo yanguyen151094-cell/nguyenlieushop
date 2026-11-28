@@ -152,7 +152,7 @@ export default function DepositPage() {
               Nạp tiền tự động
             </span>
             <h1 className="mt-3 font-heading text-xl md:text-2xl font-extrabold text-background-50">
-              Nạp tiền vào ví YAMATO
+              Nạp tiền vào ví MOMO
             </h1>
             <p className="mt-1.5 max-w-xl text-xs leading-relaxed text-background-300">
               Chuyển khoản đúng tài khoản và nội dung mã nạp bên dưới. Quản trị viên duyệt xong, tiền vào ví ngay.
@@ -258,7 +258,7 @@ export default function DepositPage() {
                     <img
                       src={bank.qr_image}
                       alt={`Mã QR ${bank.bank_name}`}
-                      title={`Mã QR chuyển khoản ${bank.bank_name} - YAMATO SHOP`}
+                      title={`Mã QR chuyển khoản ${bank.bank_name} - MOMO SHOP`}
                       className="w-full h-full object-contain"
                     />
                   ) : (
@@ -326,7 +326,7 @@ export default function DepositPage() {
                     <img
                       src={bank.qr_image}
                       alt={`Mã QR ${bank.bank_name}`}
-                      title={`Mã QR chuyển khoản ${bank.bank_name} - YAMATO SHOP`}
+                      title={`Mã QR chuyển khoản ${bank.bank_name} - MOMO SHOP`}
                       className="w-full h-full object-contain"
                     />
                   ) : (

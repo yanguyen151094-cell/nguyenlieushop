@@ -303,7 +303,7 @@ export default function ProductForm({
               <p className="mt-0.5 text-[11px] leading-relaxed text-foreground-500">
                 {hasOwnImage
                   ? 'Sản phẩm đang dùng ảnh riêng bạn tải lên.'
-                  : `Chưa có ảnh riêng, hệ thống tự dùng ảnh bìa ${brand.label} của YAMATO SHOP.`}
+                  : `Chưa có ảnh riêng, hệ thống tự dùng ảnh bìa ${brand.label} của MOMO SHOP.`}
               </p>
             </div>
           </div>

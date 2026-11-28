@@ -235,7 +235,7 @@ export default function ProductsPage() {
         {[
           { key: '', label: 'Tất cả sản phẩm', count: sourceCounts.all },
           { key: 'vendor', label: 'Gian hàng đối tác', count: sourceCounts.vendor },
-          { key: 'system', label: 'Sàn YAMATO', count: sourceCounts.system },
+          { key: 'system', label: 'Sàn MOMO', count: sourceCounts.system },
         ].map((item) => {
           const active = source === item.key;
           return (

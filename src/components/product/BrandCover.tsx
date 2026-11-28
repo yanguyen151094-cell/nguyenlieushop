@@ -66,7 +66,7 @@ export default function BrandCover({ brand, size = 'sm' }: Props) {
           {brand.label}
         </span>
         <span className={`uppercase text-white/60 font-medium leading-none ${s.tagline}`}>
-          Yamato Shop
+          Momo Shop
         </span>
       </div>
 

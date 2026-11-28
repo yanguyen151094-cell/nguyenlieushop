@@ -7,14 +7,14 @@ const ACCOUNTS = [
   {
     role: 'Đối tác bán hàng',
     email: 'doitac@yamatoshop.vn',
-    name: 'Đối tác Test Yamato',
+    name: 'Đối tác Test MOMO',
     note: 'Vào /kenh-doi-tac để đăng sản phẩm, nhập kho, đổi giá và hình ảnh gian hàng.',
     icon: 'ri-store-3-line',
   },
   {
     role: 'Người mua',
     email: 'khachhang@yamatoshop.vn',
-    name: 'Khách Test Yamato',
+    name: 'Khách Test MOMO',
     note: 'Ví đã có sẵn 2.000.000đ để thử mua hàng và xem thông tin tài khoản nhận được.',
     icon: 'ri-user-smile-line',
   },
