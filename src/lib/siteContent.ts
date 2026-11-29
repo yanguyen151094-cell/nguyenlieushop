@@ -52,6 +52,13 @@ export interface DisplayFeeConfig {
   enabled: boolean;
 }
 
+export interface MarqueeNoticeConfig {
+  enabled: boolean;
+  text: string;
+  link: string;
+  link_label: string;
+}
+
 export const SETTING_KEYS = {
   banner: 'banner_slides',
   banks: 'deposit_banks',
@@ -59,6 +66,7 @@ export const SETTING_KEYS = {
   fee: 'display_fee',
   liveShowcase: 'live_showcase',
   brandLabels: 'brand_labels',
+  marquee: 'marquee_notice',
 } as const;
 
 export const DEFAULT_BANNER_SLIDES: BannerSlide[] = [
@@ -176,6 +184,14 @@ export const DEFAULT_SITE_CONTACT: SiteContact = {
 export const DEFAULT_DISPLAY_FEE: DisplayFeeConfig = {
   amount: 100000,
   enabled: true,
+};
+
+export const DEFAULT_MARQUEE_NOTICE: MarqueeNoticeConfig = {
+  enabled: true,
+  text:
+    'MOMO SHOP · Giao tài khoản tự động 24/7 · Bảo hành 1 đổi 1 trong 7 ngày · Nạp tiền qua ngân hàng được duyệt trong 5 - 15 phút · Hỗ trợ đối tác gian hàng toàn quốc',
+  link: '/san-pham',
+  link_label: 'Xem sản phẩm',
 };
 
 export const DEFAULT_LIVE_SHOWCASE: LiveShowcaseItem[] = [

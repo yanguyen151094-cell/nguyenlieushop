@@ -89,11 +89,16 @@ export default {
           '0%': { opacity: '0', transform: 'translateX(-8px)' },
           '100%': { opacity: '1', transform: 'translateX(0)' },
         },
+        marquee: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
       },
       animation: {
         'dot-pulse': 'dotPulse 1.3s ease-in-out infinite',
         'fade-up': 'fadeUp 0.5s ease-out both',
         'slide-in': 'slideIn 0.35s ease-out both',
+        marquee: 'marquee 34s linear infinite',
       },
     },
   },

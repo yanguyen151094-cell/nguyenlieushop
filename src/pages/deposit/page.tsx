@@ -205,7 +205,23 @@ export default function DepositPage() {
           </div>
 
           <div className="mt-4 rounded-md border border-background-200 bg-background-100/60 p-3">
-            <p className="text-[11px] font-bold uppercase tracking-wide text-foreground-500">Ngân hàng nhận tiền</p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-[11px] font-bold uppercase tracking-wide text-foreground-500">Ngân hàng nhận tiền</p>
+              {profile?.role === 'admin' && (
+                <Link
+                  to="/quan-tri?tab=deposits"
+                  className="inline-flex items-center gap-1 h-7 px-2.5 rounded-md bg-secondary-100 text-[10px] font-bold text-secondary-900 hover:bg-secondary-200 whitespace-nowrap cursor-pointer"
+                >
+                  <i className="ri-settings-3-line text-[11px] leading-none"></i>
+                  Quản lý tài khoản nhận tiền
+                </Link>
+              )}
+            </div>
+            {profile?.role !== 'admin' && (
+              <p className="mt-1 text-[10px] leading-relaxed text-foreground-500">
+                Chỉ quản trị viên mới thêm hoặc sửa tài khoản nhận tiền. Bạn chỉ cần chuyển đúng thông tin bên dưới.
+              </p>
+            )}
             {banks.length === 0 ? (
               <p className="mt-2 text-xs text-foreground-600">
                 Quản trị viên chưa cài tài khoản nhận tiền. Vui lòng liên hệ quản trị viên qua chat.

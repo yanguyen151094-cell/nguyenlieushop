@@ -67,20 +67,24 @@ export default function ChatWidget() {
     } catch {
       return;
     }
-    const content = [
-      'Đăng ký làm đối tác bán hàng',
-      `Tên shop: ${payload.shopName ?? ''}`,
-      `Điện thoại: ${payload.phone || 'Chưa cung cấp'}`,
-      `Ghi chú: ${payload.note || 'Không có'}`,
-    ]
-      .join('\n')
-      .slice(0, 1000);
     supabase
-      .from('messages')
-      .insert({ user_id: userId, sender_role: 'user', content })
-      .then(() => {
-        setOpen(true);
-        loadMessages();
+      .from('partner_applications')
+      .select('id')
+      .eq('user_id', userId)
+      .eq('status', 'pending')
+      .limit(1)
+      .then(({ data }) => {
+        if (data && data.length > 0) return;
+        supabase
+          .from('partner_applications')
+          .insert({
+            user_id: userId,
+            shop_name: payload.shopName ?? '',
+            phone: payload.phone ?? '',
+            product_note: payload.note ?? '',
+            status: 'pending',
+          })
+          .then(() => undefined);
       });
   }, [userId, loadMessages]);
 

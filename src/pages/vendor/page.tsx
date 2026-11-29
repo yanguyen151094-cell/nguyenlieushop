@@ -8,13 +8,14 @@ import VendorProducts from './components/VendorProducts';
 import VendorWallet from './components/VendorWallet';
 import VendorInbox from './components/VendorInbox';
 import VendorNotifications from './components/VendorNotifications';
+import PartnerApplicationPanel from './components/PartnerApplicationPanel';
 
 type Tab = 'shop' | 'products' | 'wallet' | 'inbox' | 'notices';
 
 const TABS: { key: Tab; label: string }[] = [
-  { key: 'shop', label: 'Gian hàng & hình ảnh' },
-  { key: 'products', label: 'Sản phẩm & giá bán' },
-  { key: 'wallet', label: 'Ví & rút tiền' },
+  { key: 'shop', label: 'Hồ sơ & hình ảnh shop' },
+  { key: 'products', label: 'Sản phẩm, giá & bảo hành' },
+  { key: 'wallet', label: 'Ví, ngân hàng & rút tiền' },
   { key: 'inbox', label: 'Hộp thư khách hàng' },
   { key: 'notices', label: 'Thông báo' },
 ];
@@ -69,32 +70,15 @@ export default function VendorDashboardPage() {
 
   if (!isPartner) {
     return (
-      <div className="w-full px-4 md:px-8 py-16">
-        <div className="max-w-2xl mx-auto rounded-lg border border-background-200 bg-background-50 p-6 md:p-8 text-center">
-          <span className="mx-auto w-14 h-14 flex items-center justify-center rounded-full bg-accent-100 text-accent-800">
-            <i className="ri-store-2-line text-2xl leading-none"></i>
-          </span>
-          <h1 className="mt-4 font-heading text-xl font-extrabold text-foreground-950">Bạn chưa phải đối tác bán hàng</h1>
-          <p className="mt-2 text-sm leading-relaxed text-foreground-600">
-            Gian hàng đối tác do quản trị viên cấp. Hãy gửi yêu cầu mở gian hàng, quản trị viên sẽ xác minh và kích hoạt
-            kênh bán cho bạn.
-          </p>
-          <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-2">
-            <Link
-              to="/san-pham"
-              className="h-10 px-4 inline-flex items-center rounded-md border border-background-300 text-sm font-semibold text-foreground-800 hover:bg-background-100 whitespace-nowrap cursor-pointer"
-            >
-              Xem sản phẩm trên sàn
-            </Link>
-            <span className="h-10 px-4 inline-flex items-center gap-1.5 rounded-md bg-primary-500 text-background-50 text-sm font-semibold whitespace-nowrap">
-              <i className="ri-chat-3-line text-base leading-none"></i>
-              Nhắn tin cho quản trị viên
-            </span>
-          </div>
-          <p className="mt-3 text-[11px] leading-relaxed text-foreground-500">
-            Mẹo: bấm bong bóng chat ở góc phải màn hình để gửi yêu cầu mở gian hàng trực tiếp cho quản trị viên.
-          </p>
-        </div>
+      <div className="w-full px-4 md:px-8 py-8 md:py-10">
+        <PartnerApplicationPanel profile={profile} onChanged={refreshProfile} />
+        <p className="mt-4 text-center text-[11px] leading-relaxed text-foreground-500">
+          Cần hỗ trợ thêm?{' '}
+          <Link to="/san-pham" className="font-semibold text-primary-600 hover:text-primary-700 cursor-pointer">
+            Xem sản phẩm trên sàn
+          </Link>{' '}
+          hoặc nhắn tin cho quản trị viên qua khung chat ở góc phải màn hình.
+        </p>
       </div>
     );
   }
@@ -114,8 +98,8 @@ export default function VendorDashboardPage() {
               {profile?.store_name || 'Gian hàng của bạn'}
             </h1>
             <p className="mt-1.5 text-xs text-background-300">
-              Mã gian hàng <span className="font-semibold text-background-50">{vendorCode}</span> · Người mua chỉ thấy mã
-              này, không thấy tên thật của bạn.
+              Mã gian hàng <span className="font-semibold text-background-50">{vendorCode}</span> · Người mua chỉ thấy
+              loại sản phẩm (TikTok, Facebook...), không thấy tên shop hay tên thật của bạn.
             </p>
           </div>
 

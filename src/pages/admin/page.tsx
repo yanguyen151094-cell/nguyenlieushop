@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { supabase } from '@/lib/supabaseClient';
 import { formatDateTime, timeAgo } from '@/lib/format';
@@ -12,6 +12,12 @@ import AdminBannerEditor from './components/AdminBannerEditor';
 import AdminLiveShowcaseEditor from './components/AdminLiveShowcaseEditor';
 import AdminBrandFilterEditor from './components/AdminBrandFilterEditor';
 import AdminFeePanel from './components/AdminFeePanel';
+import PartnerApprovalPanel from './components/PartnerApprovalPanel';
+import BankCardsPanel from './components/BankCardsPanel';
+import AdminProductsPanel from './components/AdminProductsPanel';
+import AdminVendorsPanel from './components/AdminVendorsPanel';
+import AdminMarqueeEditor from './components/AdminMarqueeEditor';
+import AdminVendorStatsPanel from './components/AdminVendorStatsPanel';
 
 interface PersonMeta {
   full_name: string | null;
@@ -19,21 +25,44 @@ interface PersonMeta {
   role: string;
 }
 
-type Tab = 'inbox' | 'deposits' | 'withdrawals' | 'content' | 'fees' | 'tests';
+type Tab =
+  | 'inbox'
+  | 'stats'
+  | 'deposits'
+  | 'withdrawals'
+  | 'partners'
+  | 'products'
+  | 'vendors'
+  | 'bankcards'
+  | 'content'
+  | 'fees'
+  | 'tests';
 
 const TABS: { key: Tab; label: string; icon: string }[] = [
   { key: 'inbox', label: 'Hộp thư hỗ trợ', icon: 'ri-chat-3-line' },
+  { key: 'stats', label: 'Thống kê đối tác', icon: 'ri-bar-chart-box-line' },
   { key: 'deposits', label: 'Duyệt nạp tiền', icon: 'ri-wallet-3-line' },
   { key: 'withdrawals', label: 'Duyệt rút tiền', icon: 'ri-bank-card-line' },
+  { key: 'partners', label: 'Duyệt đối tác', icon: 'ri-user-shared-line' },
+  { key: 'products', label: 'Sản phẩm đối tác', icon: 'ri-store-3-line' },
+  { key: 'vendors', label: 'Quản lý đối tác', icon: 'ri-team-line' },
+  { key: 'bankcards', label: 'Duyệt thẻ ngân hàng', icon: 'ri-bank-line' },
   { key: 'content', label: 'Nội dung website', icon: 'ri-image-edit-line' },
   { key: 'fees', label: 'Phí & thông báo', icon: 'ri-money-dollar-circle-line' },
   { key: 'tests', label: 'Tài khoản test', icon: 'ri-user-settings-line' },
 ];
 
+const isTab = (value: string | null): value is Tab =>
+  !!value && TABS.some((item) => item.key === value);
+
 export default function AdminPage() {
   const { profile, loading, profileLoading, refreshProfile, signOut } = useAuth();
   const navigate = useNavigate();
-  const [tab, setTab] = useState<Tab>('inbox');
+  const [searchParams] = useSearchParams();
+  const [tab, setTab] = useState<Tab>(() => {
+    const wanted = searchParams.get('tab');
+    return isTab(wanted) ? wanted : 'inbox';
+  });
   const [rows, setRows] = useState<MessageRow[]>([]);
   const [people, setPeople] = useState<Record<string, PersonMeta>>({});
   const [selected, setSelected] = useState<string | null>(null);
@@ -320,6 +349,8 @@ export default function AdminPage() {
       <div className="mt-4">
         {tab === 'tests' && <TestAccountsPanel />}
 
+        {tab === 'stats' && <AdminVendorStatsPanel />}
+
         {tab === 'deposits' && (
           <div className="space-y-4">
             <DepositApprovalPanel onChanged={refreshProfile} />
@@ -329,6 +360,14 @@ export default function AdminPage() {
 
         {tab === 'withdrawals' && <WithdrawalPanel />}
 
+        {tab === 'partners' && <PartnerApprovalPanel />}
+
+        {tab === 'products' && <AdminProductsPanel />}
+
+        {tab === 'vendors' && <AdminVendorsPanel />}
+
+        {tab === 'bankcards' && <BankCardsPanel />}
+
         {tab === 'content' && (
           <div className="space-y-4">
             <AdminBannerEditor />
@@ -337,7 +376,12 @@ export default function AdminPage() {
           </div>
         )}
 
-        {tab === 'fees' && <AdminFeePanel />}
+        {tab === 'fees' && (
+          <div className="space-y-4">
+            <AdminFeePanel />
+            <AdminMarqueeEditor />
+          </div>
+        )}
 
         {tab === 'inbox' && (
           <>

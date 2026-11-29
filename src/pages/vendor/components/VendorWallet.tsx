@@ -14,6 +14,24 @@ const STATUS_LABEL: Record<Withdrawal['status'], string> = {
   rejected: 'Từ chối',
 };
 
+const CARD_STATUS: Record<string, { label: string; className: string; icon: string }> = {
+  pending: {
+    label: 'Chờ duyệt',
+    className: 'bg-secondary-100 text-secondary-900',
+    icon: 'ri-time-line',
+  },
+  approved: {
+    label: 'Đã duyệt',
+    className: 'bg-accent-100 text-accent-900',
+    icon: 'ri-check-line',
+  },
+  rejected: {
+    label: 'Bị từ chối',
+    className: 'bg-primary-100 text-primary-800',
+    icon: 'ri-close-line',
+  },
+};
+
 export default function VendorWallet({ profile, onChanged }: Props) {
   const [cards, setCards] = useState<VendorBankCard[]>([]);
   const [history, setHistory] = useState<Withdrawal[]>([]);
@@ -53,7 +71,11 @@ export default function VendorWallet({ profile, onChanged }: Props) {
       const cardList = (cardRes.data ?? []) as VendorBankCard[];
       setCards(cardList);
       setHistory((historyRes.data ?? []) as Withdrawal[]);
-      setSelectedCard((prev) => prev || cardList[0]?.id || '');
+      const approved = cardList.filter((item) => item.status === 'approved');
+      const preferred = approved.find((item) => item.is_default) ?? approved[0];
+      setSelectedCard((prev) =>
+        cardList.some((item) => item.id === prev && item.status === 'approved') ? prev : preferred?.id || '',
+      );
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Không tải được thông tin ví.');
     } finally {
@@ -73,19 +95,16 @@ export default function VendorWallet({ profile, onChanged }: Props) {
     setSavingCard(true);
     setCardNote(null);
     try {
-      const isFirst = cards.length === 0;
-      const { error: insertError } = await supabase.from('vendor_bank_cards').insert({
-        vendor_id: profile.id,
-        bank_name: bankName.trim(),
-        bank_number: bankNumber.trim(),
-        bank_holder: bankHolder.trim().toUpperCase(),
-        is_default: isFirst,
+      const { error: insertError } = await supabase.rpc('vendor_add_bank_card', {
+        p_bank_name: bankName.trim(),
+        p_bank_number: bankNumber.trim(),
+        p_bank_holder: bankHolder.trim(),
       });
       if (insertError) throw insertError;
       setBankName('');
       setBankNumber('');
       setBankHolder('');
-      setCardNote({ ok: true, text: 'Đã thêm thẻ ngân hàng.' });
+      setCardNote({ ok: true, text: 'Đã gửi thẻ ngân hàng, đang chờ quản trị viên duyệt.' });
       await load();
     } catch (err) {
       setCardNote({ ok: false, text: err instanceof Error ? err.message : 'Không thêm được thẻ.' });
@@ -95,14 +114,13 @@ export default function VendorWallet({ profile, onChanged }: Props) {
   };
 
   const setDefault = async (cardId: string) => {
-    await supabase.from('vendor_bank_cards').update({ is_default: false }).eq('vendor_id', profile.id);
-    await supabase.from('vendor_bank_cards').update({ is_default: true }).eq('id', cardId);
+    await supabase.rpc('vendor_set_default_card', { p_card_id: cardId });
     setSelectedCard(cardId);
     load();
   };
 
   const removeCard = async (cardId: string) => {
-    await supabase.from('vendor_bank_cards').delete().eq('id', cardId);
+    await supabase.rpc('vendor_delete_bank_card', { p_card_id: cardId });
     if (selectedCard === cardId) setSelectedCard('');
     load();
   };
@@ -112,6 +130,10 @@ export default function VendorWallet({ profile, onChanged }: Props) {
     const card = cards.find((item) => item.id === selectedCard);
     if (!card) {
       setWithdrawNote({ ok: false, text: 'Vui lòng thêm và chọn thẻ ngân hàng nhận tiền.' });
+      return;
+    }
+    if (card.status !== 'approved') {
+      setWithdrawNote({ ok: false, text: 'Thẻ này chưa được duyệt, bạn chưa thể rút tiền về thẻ.' });
       return;
     }
     const value = Number(amount);
@@ -125,11 +147,9 @@ export default function VendorWallet({ profile, onChanged }: Props) {
     }
     setSubmitting(true);
     try {
-      const { error: rpcError } = await supabase.rpc('request_withdrawal', {
+      const { error: rpcError } = await supabase.rpc('request_withdrawal_v2', {
         p_amount: value,
-        p_bank_name: card.bank_name,
-        p_bank_number: card.bank_number,
-        p_bank_holder: card.bank_holder,
+        p_card_id: card.id,
       });
       if (rpcError) throw rpcError;
       setAmount('');
@@ -142,7 +162,11 @@ export default function VendorWallet({ profile, onChanged }: Props) {
         ? 'Số dư không đủ để rút.'
         : raw.includes('AMOUNT_TOO_SMALL')
           ? 'Số tiền rút tối thiểu 50.000đ.'
-          : 'Không gửi được lệnh rút tiền. Vui lòng thử lại.';
+          : raw.includes('CARD_NOT_APPROVED')
+            ? 'Thẻ nhận tiền chưa được quản trị viên duyệt.'
+            : raw.includes('CARD_NOT_FOUND')
+              ? 'Không tìm thấy thẻ nhận tiền. Vui lòng thêm lại.'
+              : 'Không gửi được lệnh rút tiền. Vui lòng thử lại.';
       setWithdrawNote({ ok: false, text });
     } finally {
       setSubmitting(false);
@@ -189,7 +213,9 @@ export default function VendorWallet({ profile, onChanged }: Props) {
         <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div className="rounded-md border border-background-200 bg-background-100/60 p-3">
             <p className="text-xs font-semibold text-foreground-800">Thẻ ngân hàng nhận tiền</p>
-            <p className="mt-0.5 text-[11px] text-foreground-500">Thêm bao nhiêu thẻ cũng được, chọn 1 thẻ mặc định.</p>
+            <p className="mt-0.5 text-[11px] text-foreground-500">
+              Thẻ mới cần quản trị viên duyệt trước khi dùng để rút tiền. Chỉ thẻ đã duyệt mới rút được.
+            </p>
 
             <div className="mt-2.5 space-y-2">
               <input
@@ -247,17 +273,39 @@ export default function VendorWallet({ profile, onChanged }: Props) {
                     >
                       <div className="flex items-start justify-between gap-2">
                         <button type="button" onClick={() => setSelectedCard(card.id)} className="min-w-0 text-left cursor-pointer">
-                          <div className="flex items-center gap-1.5">
+                          <div className="flex flex-wrap items-center gap-1.5">
                             <p className="text-xs font-semibold text-foreground-950 truncate">{card.bank_name}</p>
                             {card.is_default && (
                               <span className="h-4 px-1.5 rounded-full bg-accent-100 text-[9px] font-bold text-accent-900 whitespace-nowrap">
                                 Mặc định
                               </span>
                             )}
+                            <span
+                              className={`h-4 px-1.5 inline-flex items-center gap-0.5 rounded-full text-[9px] font-bold whitespace-nowrap ${
+                                (CARD_STATUS[card.status] ?? CARD_STATUS.pending).className
+                              }`}
+                            >
+                              <i
+                                className={`${
+                                  (CARD_STATUS[card.status] ?? CARD_STATUS.pending).icon
+                                } text-[9px] leading-none`}
+                              ></i>
+                              {(CARD_STATUS[card.status] ?? CARD_STATUS.pending).label}
+                            </span>
                           </div>
                           <p className="mt-0.5 text-[11px] text-foreground-600">
                             {card.bank_number} · {card.bank_holder}
                           </p>
+                          {card.status === 'rejected' && card.admin_note.trim() && (
+                            <p className="mt-0.5 text-[10px] leading-relaxed text-primary-700">
+                              Lý do: {card.admin_note.trim()}
+                            </p>
+                          )}
+                          {card.status === 'pending' && (
+                            <p className="mt-0.5 text-[10px] leading-relaxed text-foreground-500">
+                              Đang chờ quản trị viên duyệt thẻ này.
+                            </p>
+                          )}
                         </button>
                         <div className="flex items-center gap-1">
                           {!card.is_default && (
@@ -298,13 +346,20 @@ export default function VendorWallet({ profile, onChanged }: Props) {
                 onChange={(e) => setSelectedCard(e.target.value)}
                 className="w-full h-9 px-2.5 rounded-md border border-background-300 bg-background-50 text-xs focus:outline-none focus:border-primary-400 cursor-pointer"
               >
-                <option value="">Chọn thẻ nhận tiền</option>
-                {cards.map((card) => (
-                  <option key={card.id} value={card.id}>
-                    {card.bank_name} · {card.bank_number}
-                  </option>
-                ))}
+                <option value="">Chọn thẻ nhận tiền đã duyệt</option>
+                {cards
+                  .filter((card) => card.status === 'approved')
+                  .map((card) => (
+                    <option key={card.id} value={card.id}>
+                      {card.bank_name} · {card.bank_number}
+                    </option>
+                  ))}
               </select>
+              {cards.length > 0 && cards.every((card) => card.status !== 'approved') && (
+                <p className="rounded-md border border-secondary-200 bg-secondary-50 px-2.5 py-2 text-[11px] leading-relaxed text-secondary-900">
+                  Chưa có thẻ nào được duyệt. Vui lòng chờ quản trị viên duyệt thẻ trước khi rút tiền.
+                </p>
+              )}
               <input
                 type="number"
                 min={0}
@@ -319,7 +374,7 @@ export default function VendorWallet({ profile, onChanged }: Props) {
               <button
                 type="button"
                 onClick={submitWithdraw}
-                disabled={submitting}
+                disabled={submitting || !cards.some((card) => card.status === 'approved')}
                 className="h-9 px-4 inline-flex items-center gap-1.5 rounded-md bg-accent-500 text-background-50 text-xs font-semibold hover:bg-accent-600 disabled:opacity-60 whitespace-nowrap cursor-pointer"
               >
                 {submitting ? (

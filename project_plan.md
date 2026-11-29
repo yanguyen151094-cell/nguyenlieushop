@@ -5,15 +5,15 @@ Nền tảng thương mại điện tử chuyên mua bán tài khoản số (Fac
 
 Ba nhóm người dùng:
 - **Người mua (user)**: ví tiền, nạp tiền QR + admin duyệt, mua tài khoản, xem đơn đã mua.
-- **Đối tác (vendor)**: do admin cấp quyền, hiển thị ẩn danh theo mã gian hàng, đăng sản phẩm, nhập kho, cấu hình bảo hành, xem ví và tạo lệnh rút.
-- **Quản trị (admin)**: quản lý đối tác (thấy thông tin thật), duyệt nạp/rút, quản lý thông báo, hộp thư chat.
+- **Đối tác (vendor)**: phải gửi hồ sơ đăng ký và được admin duyệt mới mở gian hàng; hiển thị với người mua theo loại sản phẩm (TikTok, Facebook, Gmail...) thay vì tên shop hay tên thật; đăng sản phẩm, nhập kho, cấu hình bảo hành, thêm tài khoản ngân hàng (chờ admin duyệt) và tạo lệnh rút.
+- **Quản trị (admin)**: quản lý đối tác (thấy thông tin thật, thu hồi kênh bán khi chấm dứt hợp tác), quản lý **toàn bộ sản phẩm trên sàn** (kể cả sản phẩm demo) với quyền ẩn/hiện và xoá, duyệt nạp/rút, quản lý thông báo (trong đó có **dòng thông báo chạy ở trang chủ**), hộp thư chat.
 
 ## 2. Page Structure
 - `/` — Trang chủ (hero, thông báo, danh mục, sản phẩm nổi bật, bảng tin giao dịch live)
 - `/san-pham` — Danh sách **toàn bộ** sản phẩm đang mở bán của mọi đối tác và của sàn (cập nhật realtime), lọc theo nguồn hàng, danh mục, thương hiệu có logo, tìm kiếm
 - `/san-pham/:id` — Chi tiết sản phẩm, chọn gói bảo hành, mua ngay, thẻ gian hàng đối tác
 - `/dang-nhap` — Đăng nhập (Google, email/mật khẩu, tài khoản `admin`)
-- `/dang-ky` — Đăng ký (chọn *Khách mua hàng* hoặc *Đối tác bán hàng*; đăng ký đối tác tự gửi yêu cầu tới admin và mở phòng chat)
+- `/dang-ky` — Đăng ký (chọn *Khách mua hàng* hoặc *Đối tác bán hàng*; đăng ký đối tác tạo hồ sơ chờ admin duyệt)
 - `/auth/callback` — Nhận kết quả đăng nhập Google (PKCE)
 - `/auth/reset-password` — Đặt lại mật khẩu sau khi xác thực email
 - `/nap-tien` — Nạp tiền theo đúng tài khoản ngân hàng do admin cài, tạo mã nạp, xem lịch sử nạp
@@ -21,7 +21,7 @@ Ba nhóm người dùng:
 - `/vi` — Ví tiền, biến động số dư
 - `/tai-khoan` — Tài khoản người mua: số dư ví, lịch sử mua hàng có tìm kiếm, xem lại tài khoản đã mua
 - `/kenh-doi-tac` — Vendor dashboard: hình ảnh gian hàng, thư viện ảnh, sản phẩm (nhiều ảnh, định dạng tài khoản linh hoạt), ví & rút tiền, hộp thư khách hàng, thông báo phí trưng bày
-- `/quan-tri` — Admin dashboard: hộp thư hỗ trợ 3 bên, duyệt nạp tiền + quản lý tài khoản nhận nạp, duyệt lệnh rút tiền, chỉnh banner/ảnh tài khoản live/thông tin liên hệ, cài phí trưng bày và gửi thông báo đối tác, nút đăng xuất riêng
+- `/quan-tri` — Admin dashboard: hộp thư hỗ trợ 3 bên, duyệt nạp tiền + quản lý tài khoản nhận nạp, duyệt lệnh rút tiền, duyệt thẻ ngân hàng đối tác, duyệt hồ sơ đăng ký đối tác, **quản lý toàn bộ sản phẩm của đối tác và sản phẩm demo (ẩn/hiện, xoá)**, **quản lý đối tác (thu hồi kênh bán, xoá kèm sản phẩm)**, chỉnh banner/ảnh tài khoản live/thông tin liên hệ, cài phí trưng bày, gửi thông báo đối tác và **dòng thông báo chạy ở trang chủ**, nút đăng xuất riêng
 
 ## 3. Core Features
 - [x] Xác thực Supabase Auth + bảng `profiles` 3 role
@@ -36,7 +36,7 @@ Ba nhóm người dùng:
 - [x] Chat 3 bên: admin thêm đối tác vào phòng chat của người mua (`chat_rooms`, `sender_role = vendor`)
 - [x] Nhiều ảnh sản phẩm: tải ảnh từ máy lên Supabase Storage + dán liên kết, chọn ảnh bìa
 - [x] Định dạng tài khoản linh hoạt theo từng sản phẩm (không cố định `user|pass|2fa|mail`)
-- [x] Đối tác thêm nhiều thẻ ngân hàng và tạo lệnh rút tiền
+- [x] Đối tác thêm nhiều thẻ ngân hàng; admin duyệt từng thẻ; chỉ thẻ đã duyệt mới dùng để rút tiền
 - [x] Admin duyệt/từ chối lệnh rút tiền
 - [x] Người mua xem lịch sử mua hàng, tìm kiếm theo tên sản phẩm/mã đơn/mã gian hàng
 - [x] Nạp tiền QR + admin duyệt cộng ví
@@ -53,8 +53,9 @@ Ba nhóm người dùng:
 - [x] Biểu trưng thương hiệu MOMO SHOP (chữ M trên nền xanh rêu viền vàng đồng) dùng thống nhất ở header, footer, trang đăng nhập
 - [x] Dải ảnh tài khoản live ngay dưới banner trang chủ, admin tải/thay ảnh, đổi tiêu đề, nhãn và liên kết (`site_settings.live_showcase`)
 - [x] Trang quản trị có nút đăng xuất riêng kèm tên quản trị viên đang đăng nhập
-- [x] Đăng ký làm đối tác: tự gửi yêu cầu mở gian hàng vào phòng chat với admin và mở khung chat ngay sau khi đăng ký
+- [x] Đăng ký làm đối tác: tạo hồ sơ `partner_applications` chờ admin duyệt, hiển thị trạng thái chờ duyệt / bị từ chối (kèm lý do) ngay trong kênh đối tác, cho phép gửi lại hồ sơ
 - [x] Trang sản phẩm hiển thị đủ sản phẩm mọi đối tác, cập nhật realtime khi có sản phẩm mới, có lọc theo nguồn hàng (đối tác / sàn)
+- [x] Gian hàng hiển thị theo loại sản phẩm (TikTok, Facebook, Gmail, Telegram, AI...) thay vì tên chủ gian hàng hay mã shop
 - [x] Mỗi tài khoản nhận nạp có mã QR chuyển khoản riêng và mã nội dung riêng; mã nạp sinh ra mang tiền tố của tài khoản nhận để dễ đối chiếu khi duyệt
 - [x] Admin chỉnh được từ ngữ dải phân loại thương hiệu (đổi tên, ẩn/hiện từng thương hiệu, đổi tiêu đề dải lọc) — áp dụng cho dải lọc trang sản phẩm và dải nền tảng dưới banner
 - [x] Nền website chuyển sang tông kem ấm dịu mắt, chữ tương phản cao dễ đọc
@@ -107,7 +108,7 @@ user_id (PK), vendor_id (đối tác được admin thêm vào phòng), created_
 id, vendor_id, bank_name, bank_number, bank_holder, is_default, created_at
 
 ### Table: site_settings
-key (PK), value (jsonb), updated_at — nội dung website do admin chỉnh: `banner_slides`, `live_showcase`, `deposit_banks` (kèm `content_prefix`, `qr_image` từng tài khoản), `brand_labels` (tiêu đề + từ ngữ + thương hiệu ẩn), `display_fee`. Ai cũng đọc được, chỉ admin ghi.
+key (PK), value (jsonb), updated_at — nội dung website do admin chỉnh: `banner_slides`, `live_showcase`, `deposit_banks` (kèm `content_prefix`, `qr_image` từng tài khoản), `brand_labels` (tiêu đề + từ ngữ + thương hiệu ẩn), `display_fee`, `marquee_notice` (bật/tắt, nội dung, liên kết của dòng thông báo chạy ở trang chủ). Ai cũng đọc được, chỉ admin ghi.
 
 ### Function: create_deposit_v2
 Tạo lệnh nạp cho người dùng đang đăng nhập, sinh `transfer_code` = tiền tố nội dung của tài khoản nhận + 6 ký tự ngẫu nhiên, lưu `method` = "Tên ngân hàng · Số tài khoản" để admin đối chiếu khi duyệt.
@@ -149,3 +150,7 @@ Admin-only, thu phí trưng bày theo kỳ `YYYY-MM`, trừ số dư từng đ�
 ### Phase 6: Nhận diện nạp tiền và tinh chỉnh giao diện
 - Goal: Người nạp tiền nhận diện đúng tài khoản nhận, admin duyệt nhanh; giao diện dịu mắt hơn
 - Deliverable: Mã QR + mã nội dung riêng từng tài khoản nhận nạp, bảng duyệt hiển thị tài khoản nhận, admin chỉnh danh sách phân loại thương hiệu, nền kem ấm, bỏ khối thông tin liên hệ
+
+### Phase 7: Quản trị sản phẩm, đối tác và thông báo trang chủ
+- Goal: Admin kiểm soát toàn bộ hàng bán trên sàn và chấm dứt hợp tác khi cần
+- Deliverable: Mục **Sản phẩm đối tác** (xem mọi sản phẩm kèm tên đối tác, tìm kiếm/lọc, ẩn hoặc đăng bán lại, xoá từng sản phẩm và xoá toàn bộ sản phẩm demo), mục **Quản lý đối tác** (danh sách đối tác kèm số sản phẩm và số dư, thu hồi kênh bán, tuỳ chọn xoá kèm toàn bộ sản phẩm), **dòng thông báo chạy** dưới menu trang chủ do admin soạn và bật/tắt

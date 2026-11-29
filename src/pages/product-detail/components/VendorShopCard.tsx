@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabaseClient';
-import { vendorLabel } from '@/lib/format';
 
 interface VendorInfo {
   store_code: string;
@@ -15,7 +14,14 @@ interface MediaItem {
   caption: string | null;
 }
 
-export default function VendorShopCard({ vendorId }: { vendorId: string }) {
+interface Props {
+  vendorId: string;
+  channelLabel: string;
+  channelIcon: string;
+  channelGradient: string;
+}
+
+export default function VendorShopCard({ vendorId, channelLabel, channelIcon, channelGradient }: Props) {
   const [info, setInfo] = useState<VendorInfo | null>(null);
   const [media, setMedia] = useState<MediaItem[]>([]);
 
@@ -45,9 +51,7 @@ export default function VendorShopCard({ vendorId }: { vendorId: string }) {
     };
   }, [vendorId]);
 
-  if (!info && media.length === 0) return null;
-
-  const storeName = vendorLabel(info?.store_code);
+  const sourceName = `Nguồn hàng ${channelLabel}`;
 
   return (
     <div className="mt-4 rounded-lg border border-background-200 bg-background-50 overflow-hidden">
@@ -55,8 +59,8 @@ export default function VendorShopCard({ vendorId }: { vendorId: string }) {
         {info?.banner_url && (
           <img
             src={info.banner_url}
-            alt={`Ảnh bìa ${storeName}`}
-            title={`${storeName} - gian hàng đối tác`}
+            alt={`Ảnh minh hoạ ${sourceName}`}
+            title={`${sourceName} - đối tác đã xác minh`}
             className="w-full h-full object-cover object-top opacity-80"
           />
         )}
@@ -64,18 +68,17 @@ export default function VendorShopCard({ vendorId }: { vendorId: string }) {
 
       <div className="px-4 pb-4">
         <div className="flex items-end gap-3 -mt-7">
-          <div className="w-14 h-14 rounded-full border-2 border-background-50 bg-secondary-100 overflow-hidden flex items-center justify-center">
-            {info?.avatar_url ? (
-              <img src={info.avatar_url} alt={storeName} className="w-full h-full object-cover object-top" />
-            ) : (
-              <i className="ri-store-2-line text-lg leading-none text-secondary-500"></i>
-            )}
+          <div
+            className="w-14 h-14 rounded-full border-2 border-background-50 flex items-center justify-center shrink-0"
+            style={{ backgroundImage: channelGradient }}
+          >
+            <i className={`${channelIcon} text-background-50 text-xl leading-none`}></i>
           </div>
           <div className="pb-1 min-w-0">
-            <p className="text-sm font-bold text-foreground-950 truncate">{storeName}</p>
+            <p className="font-heading text-sm font-bold text-foreground-950 truncate">{sourceName}</p>
             <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-foreground-500">
               <i className="ri-shield-check-line text-xs leading-none text-accent-600"></i>
-              Đối tác uy tín đã xác minh
+              Đối tác đã xác minh · giao dịch do sàn bảo vệ
             </p>
           </div>
         </div>
@@ -90,8 +93,8 @@ export default function VendorShopCard({ vendorId }: { vendorId: string }) {
               <div key={item.id} className="w-full h-16 rounded-md overflow-hidden bg-background-100">
                 <img
                   src={item.image_url}
-                  alt={item.caption || `Ảnh gian hàng ${storeName}`}
-                  title={item.caption || storeName}
+                  alt={item.caption || `Ảnh ${channelLabel}`}
+                  title={item.caption || channelLabel}
                   className="w-full h-full object-cover object-top"
                 />
               </div>
@@ -100,7 +103,7 @@ export default function VendorShopCard({ vendorId }: { vendorId: string }) {
         )}
 
         <p className="mt-2.5 text-[11px] text-foreground-500">
-          Tên thật của đối tác được bảo mật. Mọi giao dịch đều được sàn ghi nhận và bảo vệ.
+          Gian hàng hiển thị theo loại sản phẩm đang bán. Thông tin người bán được sàn bảo mật.
         </p>
       </div>
     </div>

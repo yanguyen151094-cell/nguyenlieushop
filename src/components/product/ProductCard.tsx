@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { Product } from '@/types/db';
-import { formatCurrency, getCategory, vendorLabel } from '@/lib/format';
+import { formatCurrency, getCategory } from '@/lib/format';
 import { resolveCover } from '@/lib/brandTheme';
 import BrandCover from './BrandCover';
 
@@ -69,9 +69,9 @@ export default function ProductCard({ product }: Props) {
               {formatCurrency(fromPrice)}
             </p>
           </div>
-          <span className="hidden sm:inline-flex items-center gap-1 h-6 px-2 rounded-md bg-secondary-100 text-[11px] font-medium text-secondary-800 whitespace-nowrap">
-            <i className="ri-store-2-line text-xs leading-none"></i>
-            {vendorLabel(product.vendor_code)}
+          <span className="hidden sm:inline-flex items-center gap-1 h-6 px-2 rounded-md bg-secondary-100 text-[11px] font-semibold text-secondary-800 whitespace-nowrap">
+            <i className={`${cover.brand.icon} text-xs leading-none`}></i>
+            {cover.brand.label}
           </span>
         </div>
 

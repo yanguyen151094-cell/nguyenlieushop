@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { supabase } from '@/lib/supabaseClient';
 import type { Product } from '@/types/db';
-import { formatCurrency, formatNumber, getCategory, vendorLabel } from '@/lib/format';
+import { formatCurrency, formatNumber, getCategory } from '@/lib/format';
 import ProductCard from '@/components/product/ProductCard';
 import PurchasePanel, { type PurchaseResult } from './components/PurchasePanel';
 import VendorShopCard from './components/VendorShopCard';
@@ -160,9 +160,9 @@ export default function ProductDetailPage() {
                 <i className={`${category.icon} text-xs leading-none`}></i>
                 {category.name}
               </span>
-              <span className="inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-secondary-100 text-[11px] font-medium text-secondary-800">
-                <i className="ri-store-2-line text-xs leading-none"></i>
-                {vendorLabel(product.vendor_code)}
+              <span className="inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-secondary-100 text-[11px] font-semibold text-secondary-800">
+                <i className={`${brand.icon} text-xs leading-none`}></i>
+                Nguồn hàng {brand.label}
               </span>
               <span className="inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-accent-100 text-[11px] font-semibold text-accent-900">
                 <i className="ri-shopping-bag-3-line text-xs leading-none"></i>
@@ -212,7 +212,14 @@ export default function ProductDetailPage() {
             </div>
           </div>
 
-          {product.vendor_id && <VendorShopCard vendorId={product.vendor_id} />}
+          {product.vendor_id && (
+            <VendorShopCard
+              vendorId={product.vendor_id}
+              channelLabel={brand.label}
+              channelIcon={brand.icon}
+              channelGradient={brand.gradient}
+            />
+          )}
 
           <div className="mt-4 rounded-lg border border-background-200 bg-background-50 p-5">
             <h2 className="font-heading text-sm font-bold text-foreground-950">Chính sách & bảo hành</h2>

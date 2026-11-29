@@ -12,9 +12,6 @@ export default function ShopProfileForm({ profile, onSaved }: Props) {
   const [description, setDescription] = useState(profile.shop_description ?? '');
   const [avatarUrl, setAvatarUrl] = useState(profile.avatar_url ?? '');
   const [bannerUrl, setBannerUrl] = useState(profile.banner_url ?? '');
-  const [bankName, setBankName] = useState(profile.bank_name ?? '');
-  const [bankNumber, setBankNumber] = useState(profile.bank_number ?? '');
-  const [bankHolder, setBankHolder] = useState(profile.bank_holder ?? '');
   const [warrantyDays, setWarrantyDays] = useState(String(profile.store_warranty_days ?? 7));
   const [saving, setSaving] = useState(false);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
@@ -30,9 +27,6 @@ export default function ShopProfileForm({ profile, onSaved }: Props) {
           shop_description: description.trim(),
           avatar_url: avatarUrl.trim() || null,
           banner_url: bannerUrl.trim() || null,
-          bank_name: bankName.trim(),
-          bank_number: bankNumber.trim(),
-          bank_holder: bankHolder.trim(),
           store_warranty_days: Math.max(0, Number(warrantyDays) || 0),
           updated_at: new Date().toISOString(),
         })
@@ -134,29 +128,12 @@ export default function ShopProfileForm({ profile, onSaved }: Props) {
           </div>
         </div>
 
-        <div className="rounded-md bg-background-100 p-3">
-          <p className="text-xs font-semibold text-foreground-800">Tài khoản ngân hàng nhận tiền</p>
-          <p className="mt-0.5 text-[11px] text-foreground-500">Dùng khi tạo lệnh rút tiền từ ví đối tác.</p>
-          <div className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input
-              value={bankName}
-              onChange={(e) => setBankName(e.target.value)}
-              placeholder="Ngân hàng"
-              className="w-full h-9 px-2.5 rounded-md border border-background-300 bg-background-50 text-xs focus:outline-none focus:border-primary-400"
-            />
-            <input
-              value={bankNumber}
-              onChange={(e) => setBankNumber(e.target.value)}
-              placeholder="Số tài khoản"
-              className="w-full h-9 px-2.5 rounded-md border border-background-300 bg-background-50 text-xs focus:outline-none focus:border-primary-400"
-            />
-            <input
-              value={bankHolder}
-              onChange={(e) => setBankHolder(e.target.value)}
-              placeholder="Chủ tài khoản"
-              className="w-full h-9 px-2.5 rounded-md border border-background-300 bg-background-50 text-xs focus:outline-none focus:border-primary-400"
-            />
-          </div>
+        <div className="flex items-start gap-2 rounded-md border border-secondary-200 bg-secondary-50 p-3">
+          <i className="ri-bank-card-line mt-0.5 text-sm leading-none text-secondary-700"></i>
+          <p className="text-[11px] leading-relaxed text-secondary-900">
+            Tài khoản ngân hàng nhận tiền được thêm ở mục <span className="font-semibold">Ví &amp; rút tiền</span>. Mỗi thẻ
+            mới sẽ chờ quản trị viên duyệt trước khi dùng để rút tiền.
+          </p>
         </div>
 
         {note && (

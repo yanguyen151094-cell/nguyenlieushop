@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '@/lib/supabaseClient';
-import { formatCurrency, formatDateTime, formatNumber, vendorLabel } from '@/lib/format';
+import { formatCurrency, formatDateTime, formatNumber } from '@/lib/format';
+import { detectBrand } from '@/lib/brandTheme';
 import type { Order } from '@/types/db';
 
 interface Props {
@@ -168,7 +169,10 @@ export default function PurchaseHistory({ buyerId }: Props) {
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-foreground-950 line-clamp-1">{order.product_name}</p>
                     <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-foreground-600">
-                      <span>{vendorLabel(order.vendor_code)}</span>
+                      <span className="inline-flex items-center gap-1">
+                        <i className={`${detectBrand(order.product_name).icon} text-xs leading-none`}></i>
+                        {detectBrand(order.product_name).label}
+                      </span>
                       <span className="text-foreground-300">•</span>
                       <span>Số lượng {order.quantity}</span>
                       <span className="text-foreground-300">•</span>

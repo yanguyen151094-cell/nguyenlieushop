@@ -128,6 +128,21 @@ export interface ChatRoom {
   updated_at: string;
 }
 
+export type ReviewStatus = 'pending' | 'approved' | 'rejected';
+
+export interface PartnerApplication {
+  id: string;
+  user_id: string;
+  shop_name: string;
+  phone: string;
+  product_note: string;
+  status: ReviewStatus;
+  admin_note: string;
+  reviewed_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface VendorBankCard {
   id: string;
   vendor_id: string;
@@ -135,6 +150,9 @@ export interface VendorBankCard {
   bank_number: string;
   bank_holder: string;
   is_default: boolean;
+  status: ReviewStatus;
+  admin_note: string;
+  reviewed_at: string | null;
   created_at: string;
 }
 

@@ -34,25 +34,16 @@ export default function RegisterPage() {
     if (!loading && session && !submitting) navigate('/', { replace: true });
   }, [loading, session, submitting, navigate]);
 
-  const openChat = () => {
-    navigate('/', { replace: true });
-    window.setTimeout(() => window.dispatchEvent(new Event('yamato:open-chat')), 400);
-  };
-
   const sendPartnerRequest = async () => {
     const { data } = await supabase.auth.getUser();
     const uid = data.user?.id;
     if (!uid) return false;
-    const content = [
-      'Đăng ký làm đối tác bán hàng',
-      `Tên shop: ${shopName.trim()}`,
-      `Điện thoại: ${phone.trim() || 'Chưa cung cấp'}`,
-      `Ghi chú: ${partnerNote.trim() || 'Không có'}`,
-    ].join('\n');
-    const { error: insertError } = await supabase.from('messages').insert({
+    const { error: insertError } = await supabase.from('partner_applications').insert({
       user_id: uid,
-      sender_role: 'user',
-      content: content.slice(0, 1000),
+      shop_name: shopName.trim(),
+      phone: phone.trim(),
+      product_note: partnerNote.trim(),
+      status: 'pending',
     });
     return !insertError;
   };
@@ -106,7 +97,7 @@ export default function RegisterPage() {
       setSubmitting(false);
       setNotice(
         mode === 'partner'
-          ? 'Đăng ký thành công. Vui lòng xác nhận email, sau khi đăng nhập yêu cầu làm đối tác sẽ tự gửi tới admin trong khung chat.'
+          ? 'Đăng ký thành công. Vui lòng xác nhận email, hồ sơ đối tác sẽ tự gửi tới quản trị viên để duyệt sau khi bạn đăng nhập.'
           : 'Đăng ký thành công. Vui lòng kiểm tra email để xác nhận tài khoản trước khi đăng nhập.',
       );
       return;
@@ -118,10 +109,9 @@ export default function RegisterPage() {
       setSubmitting(false);
       setNotice(
         sent
-          ? 'Đã gửi yêu cầu làm đối tác tới admin. Khung chat đang mở để bạn trao đổi trực tiếp.'
-          : 'Đã tạo tài khoản đối tác. Bạn có thể nhắn admin qua khung chat để được duyệt gian hàng.',
+          ? 'Đã gửi hồ sơ đăng ký đối tác. Quản trị viên sẽ duyệt và mở gian hàng cho bạn, theo dõi trạng thái tại trang Kênh đối tác.'
+          : 'Đã tạo tài khoản. Bạn có thể gửi lại hồ sơ đối tác tại trang Kênh đối tác.',
       );
-      openChat();
       return;
     }
 
@@ -138,7 +128,7 @@ export default function RegisterPage() {
         'Không phí duy trì, không phí ẩn',
         'Nạp tiền bằng chuyển khoản ngân hàng',
         mode === 'partner'
-          ? 'Đăng ký đối tác xong là vào thẳng phòng chat với admin'
+          ? 'Hồ sơ đối tác được quản trị viên duyệt trước khi mở gian hàng'
           : 'Đăng ký làm đối tác bán hàng bất cứ lúc nào',
       ]}
     >
@@ -167,8 +157,8 @@ export default function RegisterPage() {
         <div className="mb-3.5 flex items-start gap-2 rounded-md border border-accent-200 bg-accent-50 px-3 py-2.5">
           <i className="ri-store-2-line mt-0.5 text-sm leading-none text-accent-700"></i>
           <p className="text-[11px] leading-relaxed text-accent-900">
-            Đăng ký đối tác xong, hệ thống tự gửi yêu cầu mở gian hàng tới admin và mở khung chat để bạn trao đổi trực
-            tiếp.
+            Hồ sơ đối tác sẽ được gửi tới quản trị viên duyệt. Sau khi được duyệt, bạn mới có thể đăng sản phẩm, thêm
+            bảo hành và thêm tài khoản ngân hàng để rút tiền.
           </p>
         </div>
       )}
@@ -332,7 +322,7 @@ export default function RegisterPage() {
               Đang tạo tài khoản...
             </>
           ) : mode === 'partner' ? (
-            'Đăng ký đối tác & nhắn admin'
+            'Gửi hồ sơ đăng ký đối tác'
           ) : (
             'Đăng ký'
           )}
